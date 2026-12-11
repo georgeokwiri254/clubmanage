@@ -1,6 +1,6 @@
 // Offline cache: app files up front, anything else (fonts) cached on first use.
-const CACHE = "floodlight-v1";
-const FILES = ["./", "index.html", "css/app.css", "js/app.js", "js/engine.js", "js/art.js", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png"];
+const CACHE = "floodlight-v2";
+const FILES = ["./", "index.html", "css/app.css", "js/app.js", "js/engine.js", "js/art.js", "js/club.js", "js/data.js", "js/ui.js", "js/screens.js", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 // Network first so updates show up; cache when offline.
